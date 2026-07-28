@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Links e Códigos 🔗</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #fdfbf7; 
+            --text-main: #5c4a52; 
+            --accent-blue: #a2d2ff; 
+            --accent-blue-dark: #6eb5ff;
+            --card-white: #ffffff;
+            
+            /* Cores dos bloquinhos internos */
+            --box-pink: #ffe5ec;
+            --box-yellow: #fff3c7;
+            --box-green: #e9f5db;
+            --box-blue: #e8f1f2;
+
+            --shadow-soft: 0 10px 25px rgba(92, 74, 82, 0.05);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            background-image: radial-gradient(var(--accent-blue) 1.5px, transparent 1.5px);
+            background-size: 30px 30px;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        /* HEADER */
+        .header {
+            max-width: 1200px;
+            margin: 0 auto 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--card-white);
+            padding: 1.5rem 2.5rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .header h1 {
+            color: var(--accent-blue-dark);
+            font-size: 1.8rem;
+        }
+
+        .btn-voltar {
+            background: var(--box-blue);
+            color: var(--accent-blue-dark);
+            text-decoration: none;
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 700;
+            transition: var(--transition);
+        }
+
+        .btn-voltar:hover {
+            background: var(--accent-blue-dark);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        /* BARRA DE FILTROS */
+        .filter-bar {
+            max-width: 1200px;
+            margin: 0 auto 2rem;
+            background: #fff;
+            padding: 1rem 1.5rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow-soft);
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            border-left: 5px solid var(--accent-blue-dark);
+        }
+
+        .filter-bar span {
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .filter-select, .filter-input {
+            border: 2px solid var(--box-blue);
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+            font-family: inherit;
+            color: var(--text-main);
+            outline: none;
+            font-weight: 600;
+        }
+
+        .filter-input { width: 100px; }
+
+        /* CONTROLE DE ADIÇÃO */
+        .add-controls {
+            max-width: 1200px;
+            margin: 0 auto 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .input-disciplina {
+            flex: 2;
+            padding: 1rem 1.5rem;
+            border: 2px solid var(--box-blue);
+            border-radius: 15px;
+            font-size: 1.1rem;
+            outline: none;
+            color: var(--text-main);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .input-modulo {
+            flex: 0.5;
+            padding: 1rem;
+            border: 2px solid var(--box-blue);
+            border-radius: 15px;
+            font-size: 1.1rem;
+            outline: none;
+        }
+
+        .select-parte {
+            flex: 0.5;
+            padding: 1rem;
+            border: 2px solid var(--box-blue);
+            border-radius: 15px;
+            font-size: 1.1rem;
+            outline: none;
+            background: #fff;
+            cursor: pointer;
+        }
+
+        .input-disciplina:focus, .input-modulo:focus, .select-parte:focus {
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 4px rgba(162, 210, 255, 0.2);
+        }
+
+        .btn-add {
+            background: var(--accent-blue-dark);
+            color: #fff;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 15px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            flex: 1;
+        }
+
+        .btn-add:hover {
+            background: #4a9dff;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(162, 210, 255, 0.4);
+        }
+
+        /* GRID BENTO (CARTÕES) */
+        .board {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(450px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--card-white);
+            border-radius: 25px;
+            padding: 2rem;
+            box-shadow: var(--shadow-soft);
+            position: relative;
+            animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border-top: 6px solid var(--accent-blue);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            color: var(--accent-blue-dark);
+            font-weight: 700;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            width: 100%;
+        }
+
+        .badge-mod {
+            display: inline-block;
+            background: var(--box-yellow);
+            color: #5c4a52;
+            padding: 2px 8px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 800;
+            width: fit-content;
+        }
+
+        .input-prof {
+            border: none;
+            background: var(--box-blue);
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+            font-family: inherit;
+            color: var(--text-main);
+            font-weight: 600;
+            outline: none;
+            width: 50%;
+        }
+
+        .input-prof:focus { box-shadow: 0 0 0 2px var(--accent-blue); }
+
+        .btn-delete {
+            background: none;
+            border: none;
+            color: #b3d4ff;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-delete:hover {
+            color: #4a9dff;
+            transform: scale(1.1) rotate(10deg);
+        }
+
+        /* GRID INTERNO DO CARTÃO */
+        .card-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .info-box {
+            padding: 1.2rem;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .box-pink { background: var(--box-pink); }
+        .box-yellow { background: var(--box-yellow); }
+        .box-green { background: var(--box-green); }
+        .box-blue { background: var(--box-blue); }
+        
+        .box-full { grid-column: 1 / -1; }
+
+        .info-box h4 {
+            font-size: 0.95rem;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-bottom: 0.3rem;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .input-group label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #7b6a73;
+        }
+
+        .info-box input {
+            border: none;
+            padding: 0.5rem 0.8rem;
+            border-radius: 8px;
+            font-family: inherit;
+            color: var(--text-main);
+            outline: none;
+            background: #fff;
+            font-weight: 500;
+            font-size: 0.85rem;
+            width: 100%;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .info-box input:focus {
+            box-shadow: 0 0 0 2px rgba(162, 210, 255, 0.5);
+        }
+
+        .row-inputs {
+            display: flex;
+            gap: 10px;
+            width: 100%;
+        }
+
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.9); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        @media (max-width: 900px) {
+            .card-grid { grid-template-columns: 1fr; }
+            .add-controls { flex-direction: column; }
+            .input-disciplina, .input-modulo, .select-parte, .btn-add { width: 100%; flex: none; }
+            .filter-bar { flex-direction: column; align-items: stretch; }
+            .card-header { flex-direction: column; align-items: flex-start; gap: 10px; }
+            .input-prof { width: 100%; }
+            .btn-delete { position: absolute; top: 20px; right: 20px; }
+            .row-inputs { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <h1>🔗 Links e Códigos</h1>
+        <a href="index.html" class="btn-voltar">🌸 Voltar ao Início</a>
+    </header>
+
+    <!-- BARRA DE FILTRAGEM -->
+    <div class="filter-bar">
+        <span>🔍 Filtrar Organização:</span>
+        <select id="filtroParte" class="filter-select" onchange="renderizarBoard()">
+            <option value="todas">Todas as Partes</option>
+            <option value="1">Apenas Parte 1</option>
+            <option value="2">Apenas Parte 2</option>
+        </select>
+        <input type="text" id="filtroModulo" class="filter-input" placeholder="Ex: 53" onkeyup="renderizarBoard()">
+    </div>
+
+    <!-- ADIÇÃO COM MÓDULO E PARTE -->
+    <div class="add-controls">
+        <input type="text" id="novaDisciplina" class="input-disciplina" placeholder="Nome da disciplina..." autocomplete="off">
+        <input type="number" id="novoModulo" class="input-modulo" placeholder="Mód. (ex: 53)">
+        <select id="novaParte" class="select-parte">
+            <option value="1">Parte 1</option>
+            <option value="2">Parte 2</option>
+        </select>
+        <button class="btn-add" onclick="adicionarDisciplina()">+ Adicionar</button>
+    </div>
+
+    <div class="board" id="board">
+        <!-- Cartões renderizados via JS -->
+    </div>
+
+    <script>
+        let linksData = JSON.parse(localStorage.getItem('jamile_links')) || [];
+
+        // Atualizador para evitar quebra de disciplinas salvas anteriormente
+        linksData = linksData.map(disc => {
+            if (disc.modulo === undefined) disc.modulo = "";
+            if (disc.parte === undefined) disc.parte = "1";
+            if (disc.aula1Hora === undefined) disc.aula1Hora = "";
+            if (disc.aula2Hora === undefined) disc.aula2Hora = "";
+            if (disc.aula3Hora === undefined) disc.aula3Hora = "";
+            if (disc.aula4Hora === undefined) disc.aula4Hora = "";
+            if (disc.liveHora === undefined) disc.liveHora = "";
+            return disc;
+        });
+        salvarDados();
+
+        function salvarDados() {
+            localStorage.setItem('jamile_links', JSON.stringify(linksData));
+        }
+
+        function adicionarDisciplina() {
+            const inputDisc = document.getElementById('novaDisciplina');
+            const inputMod = document.getElementById('novoModulo');
+            const selectParte = document.getElementById('novaParte');
+            
+            const nome = inputDisc.value.trim();
+            const modulo = inputMod.value.trim();
+            const parte = selectParte.value;
+
+            if (nome === "") {
+                alert("Por favor, digite o nome da disciplina! 🌸");
+                return;
+            }
+            if (modulo === "") {
+                alert("Por favor, informe o módulo (ex: 53)! 🌸");
+                return;
+            }
+
+            const novaDisciplina = {
+                id: Date.now().toString(),
+                nome: nome,
+                modulo: modulo,
+                parte: parte,
+                professor: "",
+                aula1: "", aula1Hora: "",
+                aula2: "", aula2Hora: "",
+                aula3: "", aula3Hora: "",
+                aula4: "", aula4Hora: "",
+                codMapa: "", codAe01: "", codForum: "",
+                vidMapa: "", vidAe01: "", vidApresentacao: "",
+                liveData: "", liveHora: "", liveLink: ""
+            };
+
+            linksData.unshift(novaDisciplina); 
+            salvarDados();
+            
+            inputDisc.value = "";
+            renderizarBoard();
+        }
+
+        function removerDisciplina(id) {
+            if (confirm("Tem certeza que quer apagar os links dessa disciplina? 🥺")) {
+                linksData = linksData.filter(d => d.id !== id);
+                salvarDados();
+                renderizarBoard();
+            }
+        }
+
+        function atualizarDado(id, campo, valor) {
+            const index = linksData.findIndex(d => d.id === id);
+            if (index !== -1) {
+                linksData[index][campo] = valor;
+                salvarDados();
+            }
+        }
+
+        function renderizarBoard() {
+            const board = document.getElementById('board');
+            const filtroParte = document.getElementById('filtroParte').value;
+            const filtroModulo = document.getElementById('filtroModulo').value.trim();
+            
+            board.innerHTML = '';
+
+            // Lógica de Filtragem
+            let disciplinasFiltradas = linksData;
+
+            if (filtroParte !== 'todas') {
+                disciplinasFiltradas = disciplinasFiltradas.filter(d => d.parte === filtroParte);
+            }
+            
+            if (filtroModulo !== '') {
+                disciplinasFiltradas = disciplinasFiltradas.filter(d => d.modulo === filtroModulo);
+            }
+
+            if (disciplinasFiltradas.length === 0) {
+                board.innerHTML = `<p style="text-align:center; grid-column: 1 / -1; color: var(--text-main); font-size: 1.2rem; margin-top: 2rem;">Nenhuma disciplina encontrada. Vamos organizar esses links? ✨</p>`;
+                return;
+            }
+
+            disciplinasFiltradas.forEach(disc => {
+                const card = document.createElement('div');
+                card.className = 'card';
+
+                card.innerHTML = `
+                    <div class="card-header">
+                        <div class="card-title">
+                            <span class="badge-mod">${disc.parte}/${disc.modulo}</span>
+                            ${disc.nome}
+                        </div>
+                        <div style="display: flex; gap: 10px; align-items: center; width: 100%; margin-top: 10px;">
+                            <input type="text" class="input-prof" placeholder="👩‍🏫 Prof. Responsável" value="${disc.professor}" onchange="atualizarDado('${disc.id}', 'professor', this.value)">
+                        </div>
+                        <button class="btn-delete" style="position: absolute; top: 20px; right: 20px;" onclick="removerDisciplina('${disc.id}')" title="Excluir disciplina">🗑️</button>
+                    </div>
+
+                    <div class="card-grid">
+                        
+                        <!-- BLOCO ROSA: LINKS E HORÁRIOS DAS AULAS -->
+                        <div class="info-box box-pink">
+                            <h4>🎥 Aulas (Horário + Link)</h4>
+                            
+                            <div class="input-group">
+                                <label>Aula 1</label>
+                                <div class="row-inputs">
+                                    <input type="time" style="flex: 0.35;" value="${disc.aula1Hora}" onchange="atualizarDado('${disc.id}', 'aula1Hora', this.value)">
+                                    <input type="text" style="flex: 0.65;" placeholder="Link da aula..." value="${disc.aula1}" onchange="atualizarDado('${disc.id}', 'aula1', this.value)">
+                                </div>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label>Aula 2</label>
+                                <div class="row-inputs">
+                                    <input type="time" style="flex: 0.35;" value="${disc.aula2Hora}" onchange="atualizarDado('${disc.id}', 'aula2Hora', this.value)">
+                                    <input type="text" style="flex: 0.65;" placeholder="Link da aula..." value="${disc.aula2}" onchange="atualizarDado('${disc.id}', 'aula2', this.value)">
+                                </div>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label>Aula 3</label>
+                                <div class="row-inputs">
+                                    <input type="time" style="flex: 0.35;" value="${disc.aula3Hora}" onchange="atualizarDado('${disc.id}', 'aula3Hora', this.value)">
+                                    <input type="text" style="flex: 0.65;" placeholder="Link da aula..." value="${disc.aula3}" onchange="atualizarDado('${disc.id}', 'aula3', this.value)">
+                                </div>
+                            </div>
+
+                            <div class="input-group">
+                                <label>Aula 4</label>
+                                <div class="row-inputs">
+                                    <input type="time" style="flex: 0.35;" value="${disc.aula4Hora}" onchange="atualizarDado('${disc.id}', 'aula4Hora', this.value)">
+                                    <input type="text" style="flex: 0.65;" placeholder="Link da aula..." value="${disc.aula4}" onchange="atualizarDado('${disc.id}', 'aula4', this.value)">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- LADO DIREITO (Códigos e Vídeos) -->
+                        <div style="display: flex; flex-direction: column; gap: 1rem;">
+                            
+                            <!-- BLOCO AMARELO: CÓDIGOS -->
+                            <div class="info-box box-yellow">
+                                <h4>📝 Códigos das Atividades</h4>
+                                <div class="input-group">
+                                    <label>MAPA</label>
+                                    <input type="text" placeholder="Código..." value="${disc.codMapa}" onchange="atualizarDado('${disc.id}', 'codMapa', this.value)">
+                                </div>
+                                <div class="row-inputs">
+                                    <div class="input-group" style="flex:1">
+                                        <label>AE01</label>
+                                        <input type="text" placeholder="Código..." value="${disc.codAe01}" onchange="atualizarDado('${disc.id}', 'codAe01', this.value)">
+                                    </div>
+                                    <div class="input-group" style="flex:1">
+                                        <label>Fórum</label>
+                                        <input type="text" placeholder="Código..." value="${disc.codForum}" onchange="atualizarDado('${disc.id}', 'codForum', this.value)">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- BLOCO VERDE: VÍDEOS EXPLICATIVOS -->
+                            <div class="info-box box-green">
+                                <h4>🎬 Vídeos Explicativos</h4>
+                                <div class="input-group">
+                                    <label>MAPA</label>
+                                    <input type="text" placeholder="Link do vídeo..." value="${disc.vidMapa}" onchange="atualizarDado('${disc.id}', 'vidMapa', this.value)">
+                                </div>
+                                <div class="input-group">
+                                    <label>AE01</label>
+                                    <input type="text" placeholder="Link do vídeo..." value="${disc.vidAe01}" onchange="atualizarDado('${disc.id}', 'vidAe01', this.value)">
+                                </div>
+                                <div class="input-group">
+                                    <label>Apresentação da Disciplina</label>
+                                    <input type="text" placeholder="Link do vídeo..." value="${disc.vidApresentacao}" onchange="atualizarDado('${disc.id}', 'vidApresentacao', this.value)">
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- BLOCO AZUL: LIVE TIRA DÚVIDAS -->
+                        <div class="info-box box-blue box-full">
+                            <h4>🔴 Live Tira Dúvidas</h4>
+                            <div class="row-inputs">
+                                <div class="input-group" style="flex: 0.25;">
+                                    <label>Data</label>
+                                    <input type="date" value="${disc.liveData}" onchange="atualizarDado('${disc.id}', 'liveData', this.value)">
+                                </div>
+                                <div class="input-group" style="flex: 0.25;">
+                                    <label>Horário</label>
+                                    <input type="time" value="${disc.liveHora}" onchange="atualizarDado('${disc.id}', 'liveHora', this.value)">
+                                </div>
+                                <div class="input-group" style="flex: 0.5;">
+                                    <label>Link da Transmissão</label>
+                                    <input type="text" placeholder="Cole o link da live aqui..." value="${disc.liveLink}" onchange="atualizarDado('${disc.id}', 'liveLink', this.value)">
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                `;
+
+                board.appendChild(card);
+            });
+        }
+
+        renderizarBoard();
+    </script>
+</body>
+</html>

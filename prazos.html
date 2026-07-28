@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controle de Prazos 🗓️</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #fdfbf7; 
+            --text-main: #5c4a52; 
+            --card-pink: #ffe5ec;
+            --accent-pink: #ff8fab;
+            --card-white: #ffffff;
+            --shadow-soft: 0 10px 25px rgba(92, 74, 82, 0.05);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            background-image: radial-gradient(var(--card-pink) 1.5px, transparent 1.5px);
+            background-size: 30px 30px;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        /* HEADER */
+        .header {
+            max-width: 1200px;
+            margin: 0 auto 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--card-white);
+            padding: 1.5rem 2.5rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .header h1 {
+            color: var(--accent-pink);
+            font-size: 1.8rem;
+        }
+
+        .btn-voltar {
+            background: var(--card-pink);
+            color: var(--accent-pink);
+            text-decoration: none;
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 700;
+            transition: var(--transition);
+        }
+
+        .btn-voltar:hover {
+            background: var(--accent-pink);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        /* BARRA DE FILTROS */
+        .filter-bar {
+            max-width: 1200px;
+            margin: 0 auto 2rem;
+            background: #fff;
+            padding: 1rem 1.5rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow-soft);
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            border-left: 5px solid #b3d4ff;
+        }
+
+        .filter-bar span {
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .filter-select, .filter-input {
+            border: 2px solid var(--card-pink);
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+            font-family: inherit;
+            color: var(--text-main);
+            outline: none;
+            font-weight: 600;
+        }
+
+        .filter-input { width: 100px; }
+
+        /* CONTROLE DE ADIÇÃO */
+        .add-controls {
+            max-width: 1200px;
+            margin: 0 auto 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .input-disciplina {
+            flex: 2;
+            padding: 1rem 1.5rem;
+            border: 2px solid var(--card-pink);
+            border-radius: 15px;
+            font-size: 1.1rem;
+            outline: none;
+            color: var(--text-main);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .input-modulo {
+            flex: 0.5;
+            padding: 1rem;
+            border: 2px solid var(--card-pink);
+            border-radius: 15px;
+            font-size: 1.1rem;
+            outline: none;
+        }
+
+        .select-parte {
+            flex: 0.5;
+            padding: 1rem;
+            border: 2px solid var(--card-pink);
+            border-radius: 15px;
+            font-size: 1.1rem;
+            outline: none;
+            background: #fff;
+            cursor: pointer;
+        }
+
+        .input-disciplina:focus, .input-modulo:focus, .select-parte:focus {
+            border-color: var(--accent-pink);
+            box-shadow: 0 0 0 4px rgba(255, 143, 171, 0.2);
+        }
+
+        .btn-add {
+            background: var(--accent-pink);
+            color: #fff;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 15px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            flex: 1;
+        }
+
+        .btn-add:hover {
+            background: #ff7597;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 143, 171, 0.4);
+        }
+
+        /* GRID BENTO (CARTÕES) */
+        .board {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--card-white);
+            border-radius: 25px;
+            padding: 2rem;
+            box-shadow: var(--shadow-soft);
+            position: relative;
+            animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border-top: 6px solid var(--accent-pink);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            color: var(--accent-pink);
+            font-weight: 700;
+            width: 85%;
+            word-wrap: break-word;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .badge-mod {
+            display: inline-block;
+            background: #ffe066;
+            color: #5c4a52;
+            padding: 2px 8px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 800;
+            width: fit-content;
+        }
+
+        .btn-delete {
+            background: none;
+            border: none;
+            color: #ffb3c6;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-delete:hover {
+            color: #ff4d6d;
+            transform: scale(1.1) rotate(10deg);
+        }
+
+        /* INFOS GERAIS */
+        .info-group {
+            background: var(--card-pink);
+            padding: 1rem;
+            border-radius: 15px;
+            margin-bottom: 1.5rem;
+            display: grid;
+            gap: 0.8rem;
+        }
+
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.95rem;
+            font-weight: 600;
+            gap: 10px;
+        }
+
+        .info-item input[type="date"], 
+        .info-item input[type="text"], 
+        .info-item select {
+            border: none;
+            padding: 0.5rem 0.8rem;
+            border-radius: 8px;
+            font-family: inherit;
+            color: var(--text-main);
+            outline: none;
+            cursor: pointer;
+            background: #fff;
+            font-weight: 500;
+            width: 60%;
+            font-size: 0.9rem;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .info-item input[type="text"]:focus,
+        .info-item select:focus,
+        .info-item input[type="date"]:focus {
+            box-shadow: 0 0 0 2px var(--accent-pink);
+        }
+
+        select.status-pendente { background: #ffe5ec; color: #ff4d6d; }
+        select.status-incompleto { background: #fff3c7; color: #d4a373; }
+        select.status-completo { background: #e9f5db; color: #52b788; }
+
+        /* CHECKLIST */
+        .checklist h4 {
+            margin-bottom: 1rem;
+            color: var(--text-main);
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .check-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 0.8rem;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .check-item input[type="checkbox"] {
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            border: 2px solid var(--accent-pink);
+            border-radius: 6px;
+            cursor: pointer;
+            position: relative;
+            transition: var(--transition);
+            background: #fff;
+            flex-shrink: 0;
+        }
+
+        .check-item input[type="checkbox"]:checked {
+            background-color: var(--accent-pink);
+        }
+
+        .check-item input[type="checkbox"]:checked::after {
+            content: '✔';
+            position: absolute;
+            color: white;
+            font-size: 14px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .check-item span {
+            transition: var(--transition);
+        }
+
+        .check-item input[type="checkbox"]:checked + span {
+            text-decoration: line-through;
+            color: #b0a8ab;
+        }
+
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.9); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        @media (max-width: 900px) {
+            .add-controls { flex-direction: column; }
+            .input-disciplina, .input-modulo, .select-parte, .btn-add { width: 100%; flex: none; }
+            .filter-bar { flex-direction: column; align-items: stretch; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <h1>🗓️ Prazos & Entregas</h1>
+        <a href="index.html" class="btn-voltar">🌸 Voltar ao Início</a>
+    </header>
+
+    <!-- BARRA DE FILTRAGEM -->
+    <div class="filter-bar">
+        <span>🔍 Filtrar Organização:</span>
+        <select id="filtroParte" class="filter-select" onchange="renderizarBoard()">
+            <option value="todas">Todas as Partes</option>
+            <option value="1">Apenas Parte 1</option>
+            <option value="2">Apenas Parte 2</option>
+        </select>
+        <input type="text" id="filtroModulo" class="filter-input" placeholder="Ex: 53" onkeyup="renderizarBoard()">
+    </div>
+
+    <!-- ÁREA DE ADIÇÃO (Atualizada com Módulo e Parte) -->
+    <div class="add-controls">
+        <input type="text" id="novaDisciplina" class="input-disciplina" placeholder="Nome da disciplina..." autocomplete="off">
+        <input type="number" id="novoModulo" class="input-modulo" placeholder="Mód. (ex: 53)">
+        <select id="novaParte" class="select-parte">
+            <option value="1">Parte 1</option>
+            <option value="2">Parte 2</option>
+        </select>
+        <button class="btn-add" onclick="adicionarDisciplina()">+ Adicionar</button>
+    </div>
+
+    <div class="board" id="board">
+        <!-- Os cartões de disciplinas vão aparecer aqui -->
+    </div>
+
+    <script>
+        const checklistPadrao = [
+            { id: "contato", label: "Contato inicial realizado" },
+            { id: "pr_obj", label: "Prazo das Objetivas ticado" },
+            { id: "pr_disc", label: "Prazo das Discursivas ticado" },
+            { id: "vid_cobr", label: "Vídeos explicativos cobrados" },
+            { id: "vid_ent", label: "Vídeos explicativos entregues" },
+            { id: "plano_1", label: "Plano de aula 1 entregue" },
+            { id: "plano_2", label: "Plano de aula 2 entregue" },
+            { id: "plano_3", label: "Plano de aula 3 entregue" },
+            { id: "plano_4", label: "Plano de aula 4 entregue" },
+            { id: "slide_1", label: "Slide 1 entregue" },
+            { id: "slide_2", label: "Slide 2 entregue" },
+            { id: "slide_3", label: "Slide 3 entregue" },
+            { id: "slide_4", label: "Slide 4 entregue" },
+            { id: "insta", label: "Vídeo convite (Insta) entregue" }
+        ];
+
+        let disciplinas = JSON.parse(localStorage.getItem('jamile_prazos')) || [];
+
+        // Atualizador para não quebrar disciplinas antigas que não tinham módulo/parte
+        disciplinas = disciplinas.map(disc => {
+            if (disc.professor === undefined) disc.professor = "";
+            if (disc.pacote === undefined) disc.pacote = "";
+            if (disc.modulo === undefined) disc.modulo = "";
+            if (disc.parte === undefined) disc.parte = "1";
+            
+            const newChecklist = checklistPadrao.map(padrao => {
+                const existing = disc.checklist.find(c => c.id === padrao.id);
+                return existing ? existing : { ...padrao, checked: false };
+            });
+            disc.checklist = newChecklist;
+            return disc;
+        });
+        salvarDados();
+
+        function salvarDados() {
+            localStorage.setItem('jamile_prazos', JSON.stringify(disciplinas));
+        }
+
+        function adicionarDisciplina() {
+            const inputDisc = document.getElementById('novaDisciplina');
+            const inputMod = document.getElementById('novoModulo');
+            const selectParte = document.getElementById('novaParte');
+            
+            const nome = inputDisc.value.trim();
+            const modulo = inputMod.value.trim();
+            const parte = selectParte.value;
+
+            if (nome === "") {
+                alert("Por favor, digite o nome da disciplina! 🌸");
+                return;
+            }
+            if (modulo === "") {
+                alert("Por favor, informe o módulo (ex: 53)! 🌸");
+                return;
+            }
+
+            const novaDisciplina = {
+                id: Date.now().toString(),
+                nome: nome,
+                modulo: modulo,
+                parte: parte,
+                professor: "",
+                pacote: "",
+                dataEstipulada: "",
+                dataEntrega: "",
+                statusGeral: "pendente",
+                checklist: checklistPadrao.map(item => ({ ...item, checked: false }))
+            };
+
+            disciplinas.unshift(novaDisciplina); 
+            salvarDados();
+            
+            inputDisc.value = "";
+            renderizarBoard();
+        }
+
+        function removerDisciplina(id) {
+            if (confirm("Tem certeza que quer apagar essa disciplina? 🥺")) {
+                disciplinas = disciplinas.filter(d => d.id !== id);
+                salvarDados();
+                renderizarBoard();
+            }
+        }
+
+        function atualizarDado(id, campo, valor) {
+            const index = disciplinas.findIndex(d => d.id === id);
+            if (index !== -1) {
+                disciplinas[index][campo] = valor;
+                salvarDados();
+                if(campo === 'statusGeral') renderizarBoard(); 
+            }
+        }
+
+        function atualizarChecklist(idDisc, idCheck, isChecked) {
+            const discIndex = disciplinas.findIndex(d => d.id === idDisc);
+            if (discIndex !== -1) {
+                const checkIndex = disciplinas[discIndex].checklist.findIndex(c => c.id === idCheck);
+                if (checkIndex !== -1) {
+                    disciplinas[discIndex].checklist[checkIndex].checked = isChecked;
+                    salvarDados();
+                }
+            }
+        }
+
+        function renderizarBoard() {
+            const board = document.getElementById('board');
+            const filtroParte = document.getElementById('filtroParte').value;
+            const filtroModulo = document.getElementById('filtroModulo').value.trim();
+            
+            board.innerHTML = '';
+
+            // Lógica de Filtragem
+            let disciplinasFiltradas = disciplinas;
+
+            if (filtroParte !== 'todas') {
+                disciplinasFiltradas = disciplinasFiltradas.filter(d => d.parte === filtroParte);
+            }
+            
+            if (filtroModulo !== '') {
+                disciplinasFiltradas = disciplinasFiltradas.filter(d => d.modulo === filtroModulo);
+            }
+
+            if (disciplinasFiltradas.length === 0) {
+                board.innerHTML = `<p style="text-align:center; grid-column: 1 / -1; color: var(--text-main); font-size: 1.2rem; margin-top: 2rem;">Nenhuma disciplina encontrada com esses filtros. ✨</p>`;
+                return;
+            }
+
+            disciplinasFiltradas.forEach(disc => {
+                const card = document.createElement('div');
+                card.className = 'card';
+
+                const checksHTML = disc.checklist.map(check => `
+                    <label class="check-item">
+                        <input type="checkbox" 
+                               onchange="atualizarChecklist('${disc.id}', '${check.id}', this.checked)" 
+                               ${check.checked ? 'checked' : ''}>
+                        <span>${check.label}</span>
+                    </label>
+                `).join('');
+
+                card.innerHTML = `
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <span class="badge-mod">${disc.parte}/${disc.modulo}</span>
+                            ${disc.nome}
+                        </h3>
+                        <button class="btn-delete" onclick="removerDisciplina('${disc.id}')" title="Excluir disciplina">🗑️</button>
+                    </div>
+
+                    <div class="info-group">
+                        <div class="info-item">
+                            <span>Professor(a):</span>
+                            <input type="text" placeholder="Nome" value="${disc.professor}" onchange="atualizarDado('${disc.id}', 'professor', this.value)">
+                        </div>
+                        <div class="info-item">
+                            <span>Pacote:</span>
+                            <select onchange="atualizarDado('${disc.id}', 'pacote', this.value)">
+                                <option value="" ${disc.pacote === '' ? 'selected' : ''}>Selecione...</option>
+                                <option value="completo" ${disc.pacote === 'completo' ? 'selected' : ''}>Pacote Completo</option>
+                                <option value="aulas_obj" ${disc.pacote === 'aulas_obj' ? 'selected' : ''}>Aulas + Ativ. Objetivas</option>
+                                <option value="apenas_aulas" ${disc.pacote === 'apenas_aulas' ? 'selected' : ''}>Apenas Aulas</option>
+                            </select>
+                        </div>
+                        <div class="info-item">
+                            <span>Prazo Estipulado:</span>
+                            <input type="date" value="${disc.dataEstipulada}" onchange="atualizarDado('${disc.id}', 'dataEstipulada', this.value)">
+                        </div>
+                        <div class="info-item">
+                            <span>Data da Entrega:</span>
+                            <input type="date" value="${disc.dataEntrega}" onchange="atualizarDado('${disc.id}', 'dataEntrega', this.value)">
+                        </div>
+                        <div class="info-item">
+                            <span>Status:</span>
+                            <select class="status-${disc.statusGeral}" onchange="atualizarDado('${disc.id}', 'statusGeral', this.value)">
+                                <option value="pendente" ${disc.statusGeral === 'pendente' ? 'selected' : ''}>⏳ Pendente</option>
+                                <option value="incompleto" ${disc.statusGeral === 'incompleto' ? 'selected' : ''}>⚠️ Incompleto</option>
+                                <option value="completo" ${disc.statusGeral === 'completo' ? 'selected' : ''}>✅ Completo</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="checklist">
+                        <h4>📋 Checagem</h4>
+                        ${checksHTML}
+                    </div>
+                `;
+
+                board.appendChild(card);
+            });
+        }
+
+        renderizarBoard();
+    </script>
+</body>
+</html>

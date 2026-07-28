@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checagem de Postagens ✅</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #fdfbf7; 
+            --text-main: #5c4a52; 
+            --accent-green: #b7e4c7; /* Tema Verde Menta */
+            --accent-green-dark: #52b788;
+            --card-white: #ffffff;
+            
+            /* Cores dos bloquinhos de categorias */
+            --box-amb: #e9f5db;
+            --box-forum: #ffe5ec;
+            --box-cafe: #fff3c7;
+            --box-mural: #e8f1f2;
+            --box-mat: #f0efeb;
+            --box-aulas: #e0aaff;
+
+            --shadow-soft: 0 10px 25px rgba(92, 74, 82, 0.05);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            background-image: radial-gradient(var(--accent-green) 1.5px, transparent 1.5px);
+            background-size: 30px 30px;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        /* HEADER */
+        .header {
+            max-width: 1200px;
+            margin: 0 auto 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--card-white);
+            padding: 1.5rem 2.5rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .header h1 {
+            color: var(--accent-green-dark);
+            font-size: 1.8rem;
+        }
+
+        .btn-voltar {
+            background: #e8f5e9;
+            color: var(--accent-green-dark);
+            text-decoration: none;
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 700;
+            transition: var(--transition);
+        }
+
+        .btn-voltar:hover {
+            background: var(--accent-green-dark);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        /* BARRA DE FILTROS */
+        .filter-bar {
+            max-width: 1200px;
+            margin: 0 auto 2rem;
+            background: #fff;
+            padding: 1rem 1.5rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow-soft);
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            border-left: 5px solid var(--accent-green-dark);
+        }
+
+        .filter-bar span {
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .filter-select, .filter-input {
+            border: 2px solid var(--accent-green);
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+            font-family: inherit;
+            color: var(--text-main);
+            outline: none;
+            font-weight: 600;
+        }
+
+        .filter-input { width: 100px; }
+
+        /* CONTROLE DE ADIÇÃO */
+        .add-controls {
+            max-width: 1200px;
+            margin: 0 auto 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .input-disciplina {
+            flex: 2;
+            padding: 1rem 1.5rem;
+            border: 2px solid var(--accent-green);
+            border-radius: 15px;
+            font-size: 1.1rem;
+            outline: none;
+            color: var(--text-main);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .input-modulo {
+            flex: 0.5;
+            padding: 1rem;
+            border: 2px solid var(--accent-green);
+            border-radius: 15px;
+            font-size: 1.1rem;
+            outline: none;
+        }
+
+        .select-parte {
+            flex: 0.5;
+            padding: 1rem;
+            border: 2px solid var(--accent-green);
+            border-radius: 15px;
+            font-size: 1.1rem;
+            outline: none;
+            background: #fff;
+            cursor: pointer;
+        }
+
+        .input-disciplina:focus, .input-modulo:focus, .select-parte:focus {
+            border-color: var(--accent-green-dark);
+            box-shadow: 0 0 0 4px rgba(82, 183, 136, 0.2);
+        }
+
+        .btn-add {
+            background: var(--accent-green-dark);
+            color: #fff;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 15px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            flex: 1;
+        }
+
+        .btn-add:hover {
+            background: #40916c;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(82, 183, 136, 0.4);
+        }
+
+        /* BOARD E CARTÕES */
+        .board {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+        }
+
+        .card {
+            background: var(--card-white);
+            border-radius: 25px;
+            padding: 2rem;
+            box-shadow: var(--shadow-soft);
+            position: relative;
+            animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border-top: 6px solid var(--accent-green-dark);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding-bottom: 1rem;
+            border-bottom: 2px dashed #f0efeb;
+        }
+
+        .card-title-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            color: var(--accent-green-dark);
+            font-weight: 700;
+        }
+
+        .badge-mod {
+            background: #fff3c7;
+            color: #5c4a52;
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 800;
+        }
+
+        .progress-badge {
+            background: #e8f5e9;
+            color: var(--accent-green-dark);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 700;
+        }
+
+        .btn-delete {
+            background: none;
+            border: none;
+            color: #b7e4c7;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-delete:hover {
+            color: #ff4d6d;
+            transform: scale(1.1) rotate(10deg);
+        }
+
+        /* GRID DAS 6 CATEGORIAS DENTRO DO CARTÃO */
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .category-box {
+            padding: 1.5rem;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .cat-ambiente { background: var(--box-amb); }
+        .cat-forum { background: var(--box-forum); }
+        .cat-cafe { background: var(--box-cafe); }
+        .cat-mural { background: var(--box-mural); }
+        .cat-material { background: var(--box-mat); }
+        .cat-aulas { background: var(--box-aulas); }
+
+        .category-box h4 {
+            font-size: 1.05rem;
+            color: var(--text-main);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* CHECKBOXES FOFO */
+        .check-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .check-item input[type="checkbox"] {
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--accent-green-dark);
+            border-radius: 6px;
+            cursor: pointer;
+            position: relative;
+            transition: var(--transition);
+            background: #fff;
+            flex-shrink: 0;
+        }
+
+        .check-item input[type="checkbox"]:checked {
+            background-color: var(--accent-green-dark);
+        }
+
+        .check-item input[type="checkbox"]:checked::after {
+            content: '✔';
+            position: absolute;
+            color: white;
+            font-size: 12px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .check-item span {
+            transition: var(--transition);
+        }
+
+        .check-item input[type="checkbox"]:checked + span {
+            text-decoration: line-through;
+            opacity: 0.5;
+        }
+
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.95); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        @media (max-width: 768px) {
+            .add-controls { flex-direction: column; }
+            .input-disciplina, .input-modulo, .select-parte, .btn-add { width: 100%; flex: none; }
+            .filter-bar { flex-direction: column; align-items: stretch; }
+            .card-header { flex-direction: column; align-items: flex-start; }
+            .categories-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <h1>✅ Checagem de Postagens</h1>
+        <a href="index.html" class="btn-voltar">🌸 Voltar ao Início</a>
+    </header>
+
+    <!-- BARRA DE FILTRAGEM -->
+    <div class="filter-bar">
+        <span>🔍 Filtrar Organização:</span>
+        <select id="filtroParte" class="filter-select" onchange="renderizarBoard()">
+            <option value="todas">Todas as Partes</option>
+            <option value="1">Apenas Parte 1</option>
+            <option value="2">Apenas Parte 2</option>
+        </select>
+        <input type="text" id="filtroModulo" class="filter-input" placeholder="Ex: 53" onkeyup="renderizarBoard()">
+    </div>
+
+    <!-- ADIÇÃO DE DISCIPLINAS -->
+    <div class="add-controls">
+        <input type="text" id="novaDisciplina" class="input-disciplina" placeholder="Nome da disciplina..." autocomplete="off">
+        <input type="number" id="novoModulo" class="input-modulo" placeholder="Mód. (ex: 53)">
+        <select id="novaParte" class="select-parte">
+            <option value="1">Parte 1</option>
+            <option value="2">Parte 2</option>
+        </select>
+        <button class="btn-add" onclick="adicionarDisciplina()">+ Adicionar</button>
+    </div>
+
+    <div class="board" id="board">
+        <!-- Renderizado via JS -->
+    </div>
+
+    <script>
+        // Estrutura padrão com as 6 categorias solicitadas
+        const estruturaPostagens = [
+            {
+                categoriaId: "ambiente",
+                titulo: "🌿 AMBIENTE",
+                classeCSS: "cat-ambiente",
+                itens: [
+                    { id: "amb_livro", label: "Livro (PDF/digital)" },
+                    { id: "amb_conceituais", label: "Aulas conceituais" },
+                    { id: "amb_estudo_caso", label: "Estudo de Caso" },
+                    { id: "amb_aulas_cx", label: "Aulas ao vivo (cx)" },
+                    { id: "amb_calendario", label: "Calendário" },
+                    { id: "amb_plano_ensino", label: "Plano de ensino" }
+                ]
+            },
+            {
+                categoriaId: "forum",
+                titulo: "💬 FÓRUM",
+                classeCSS: "cat-forum",
+                itens: [
+                    { id: "for_vem_ai", label: "O que vem por aí" },
+                    { id: "for_tira_duvidas", label: "Momento Tira Dúvidas" },
+                    { id: "for_bate_papo", label: "Bate Papo" },
+                    { id: "for_discussao", label: "Fórum de Discussão" },
+                    { id: "for_form_mapa", label: "Formulário MAPA" },
+                    { id: "for_orientacoes", label: "Orientações Gerais" }
+                ]
+            },
+            {
+                categoriaId: "cafe",
+                titulo: "☕ SALA DO CAFÉ",
+                classeCSS: "cat-cafe",
+                itens: [
+                    { id: "cafe_boas_vindas", label: "Boas vindas" },
+                    { id: "cafe_ebook_abnt", label: "Ebook ABNT" },
+                    { id: "cafe_dica_alt", label: "Dica alternativa" },
+                    { id: "cafe_proj_estudo", label: "Projetos de Estudo" },
+                    { id: "cafe_visita_tec", label: "Visita técnica" }
+                ]
+            },
+            {
+                categoriaId: "mural",
+                titulo: "📌 MURAL DE AVISOS",
+                classeCSS: "cat-mural",
+                itens: [
+                    { id: "mural_coord", label: "Apresentação coordenação" },
+                    { id: "mural_med", label: "Apresentação mediação" },
+                    { id: "mural_prazos", label: "Prazos" },
+                    { id: "mural_horario", label: "Horário de aulas" },
+                    { id: "mural_aulas_aviso", label: "Aulas ao vivo (aviso)" }
+                ]
+            },
+            {
+                categoriaId: "material",
+                titulo: "📁 MATERIAL DA DISCIPLINA",
+                classeCSS: "cat-material",
+                itens: [
+                    { id: "mat_slides_conceitual", label: "Slides aula conceitual" },
+                    { id: "mat_form_mapa", label: "Formulário MAPA" },
+                    { id: "mat_slide_live_1", label: "Slides aula ao vivo 1" },
+                    { id: "mat_slide_live_2", label: "Slides aula ao vivo 2" },
+                    { id: "mat_slide_live_3", label: "Slides aula ao vivo 3" },
+                    { id: "mat_slide_live_4", label: "Slides aula ao vivo 4" }
+                ]
+            },
+            {
+                categoriaId: "aulas",
+                titulo: "🎥 AULAS",
+                classeCSS: "cat-aulas",
+                itens: [
+                    { id: "aul_1", label: "Aula 1" },
+                    { id: "aul_2", label: "Aula 2" },
+                    { id: "aul_3", label: "Aula 3" },
+                    { id: "aul_4", label: "Aula 4" },
+                    { id: "aul_live", label: "Live Tira dúvidas" }
+                ]
+            }
+        ];
+
+        let postagensData = JSON.parse(localStorage.getItem('jamile_postagens')) || [];
+
+        function salvarDados() {
+            localStorage.setItem('jamile_postagens', JSON.stringify(postagensData));
+        }
+
+        function adicionarDisciplina() {
+            const inputDisc = document.getElementById('novaDisciplina');
+            const inputMod = document.getElementById('novoModulo');
+            const selectParte = document.getElementById('novaParte');
+            
+            const nome = inputDisc.value.trim();
+            const modulo = inputMod.value.trim();
+            const parte = selectParte.value;
+
+            if (nome === "") {
+                alert("Por favor, digite o nome da disciplina! 🌸");
+                return;
+            }
+            if (modulo === "") {
+                alert("Por favor, informe o módulo (ex: 53)! 🌸");
+                return;
+            }
+
+            // Mapeia todas as checagens atreladas a esta disciplina
+            const checagensIniciais = {};
+            estruturaPostagens.forEach(cat => {
+                cat.itens.forEach(item => {
+                    checagensIniciais[item.id] = false;
+                });
+            });
+
+            const novaDisciplina = {
+                id: Date.now().toString(),
+                nome: nome,
+                modulo: modulo,
+                parte: parte,
+                checagens: checagensIniciais
+            };
+
+            postagensData.unshift(novaDisciplina); 
+            salvarDados();
+            
+            inputDisc.value = "";
+            renderizarBoard();
+        }
+
+        function removerDisciplina(id) {
+            if (confirm("Tem certeza que quer apagar a checagem dessa disciplina? 🥺")) {
+                postagensData = postagensData.filter(d => d.id !== id);
+                salvarDados();
+                renderizarBoard();
+            }
+        }
+
+        function toggleCheck(discId, checkId, isChecked) {
+            const index = postagensData.findIndex(d => d.id === discId);
+            if (index !== -1) {
+                postagensData[index].checagens[checkId] = isChecked;
+                salvarDados();
+                
+                // Atualiza o contador do cabeçalho do cartão dinamicamente
+                const totalItens = 33;
+                const concluidos = Object.values(postagensData[index].checagens).filter(v => v === true).length;
+                const badgeProgress = document.getElementById(`prog-${discId}`);
+                if(badgeProgress) {
+                    badgeProgress.textContent = `${concluidos}/${totalItens} concluidos ✨`;
+                }
+            }
+        }
+
+        function renderizarBoard() {
+            const board = document.getElementById('board');
+            const filtroParte = document.getElementById('filtroParte').value;
+            const filtroModulo = document.getElementById('filtroModulo').value.trim();
+            
+            board.innerHTML = '';
+
+            let disciplinasFiltradas = postagensData;
+
+            if (filtroParte !== 'todas') {
+                disciplinasFiltradas = disciplinasFiltradas.filter(d => d.parte === filtroParte);
+            }
+            
+            if (filtroModulo !== '') {
+                disciplinasFiltradas = disciplinasFiltradas.filter(d => d.modulo === filtroModulo);
+            }
+
+            if (disciplinasFiltradas.length === 0) {
+                board.innerHTML = `<p style="text-align:center; color: var(--text-main); font-size: 1.2rem; margin-top: 2rem;">Nenhuma disciplina em checagem encontrada. ✨</p>`;
+                return;
+            }
+
+            disciplinasFiltradas.forEach(disc => {
+                const card = document.createElement('div');
+                card.className = 'card';
+
+                const totalItens = 33;
+                const concluidos = Object.values(disc.checagens || {}).filter(v => v === true).length;
+
+                // Constrói o HTML das 6 categorias
+                const categoriasHTML = estruturaPostagens.map(cat => {
+                    const itensHTML = cat.itens.map(item => {
+                        const isChecked = disc.checagens ? disc.checagens[item.id] : false;
+                        return `
+                            <label class="check-item">
+                                <input type="checkbox" 
+                                       onchange="toggleCheck('${disc.id}', '${item.id}', this.checked)" 
+                                       ${isChecked ? 'checked' : ''}>
+                                <span>${item.label}</span>
+                            </label>
+                        `;
+                    }).join('');
+
+                    return `
+                        <div class="category-box ${cat.classeCSS}">
+                            <h4>${cat.titulo}</h4>
+                            ${itensHTML}
+                        </div>
+                    `;
+                }).join('');
+
+                card.innerHTML = `
+                    <div class="card-header">
+                        <div class="card-title-group">
+                            <span class="badge-mod">${disc.parte}/${disc.modulo}</span>
+                            <h3 class="card-title">${disc.nome}</h3>
+                        </div>
+                        <div style="display:flex; align-items:center; gap: 15px;">
+                            <span class="progress-badge" id="prog-${disc.id}">${concluidos}/${totalItens} concluídos ✨</span>
+                            <button class="btn-delete" onclick="removerDisciplina('${disc.id}')" title="Excluir disciplina">🗑️</button>
+                        </div>
+                    </div>
+
+                    <div class="categories-grid">
+                        ${categoriasHTML}
+                    </div>
+                `;
+
+                board.appendChild(card);
+            });
+        }
+
+        renderizarBoard();
+    </script>
+</body>
+</html>
